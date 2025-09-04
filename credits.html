@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheinyOS Credits</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white; /* veškerý text bílý */
+      font-family: Arial, sans-serif;
+      overflow: hidden; /* žádný scrollbar */
+      position: relative;
+    }
+
+    .credits-wrapper {
+      position: fixed;
+      bottom: 0; /* wrapper přesně od spodu */
+      width: 100%;
+      text-align: center;
+    }
+
+    .credits {
+      display: inline-block;
+      transform: translateY(100%); /* startuje úplně pod obrazovkou */
+      animation: scroll 40s linear forwards; /* jednorázový scroll */
+    }
+
+    .credits h2, .credits h3, .credits p {
+      color: white; /* vše bílý */
+    }
+
+    .credits h2 {
+      font-size: 2rem;
+      margin: 20px 0 10px;
+    }
+
+    .credits h3 {
+      font-size: 1.5rem;
+      margin: 10px 0 5px;
+    }
+
+    .credits p {
+      font-size: 1.2rem;
+      margin: 5px 0 20px;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateY(100%); }  /* úplně spodní hranice */
+      100% { transform: translateY(-120%); } /* scroll pryč nad obrazovkou */
+    }
+
+    /* Exit button */
+    .exit-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: red;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    .exit-btn:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="exit-btn" onclick="window.location.href='index.html'">Exit</button>
+
+  <div class="credits-wrapper">
+    <div class="credits">
+      <h2>Founder</h2>
+      <p>SmilosDEV</p>
+
+      <h2>Graphics</h2>
+        <h3>Logo</h3>
+        <p>SmilosDEV</p>
+        <h3>Wallpaper</h3>
+        <p>SmilosDEV</p>
+
+
+
+      <h2>Powered by</h2>
+      <p>Lubuntu and WineHQ</p>
+    </div>
+  </div>
+
+</body>
+</html>

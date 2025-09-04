@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rozer 111</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    justify-content: center; /* horizontální centrování */
+    align-items: center;    /* vertikální centrování */
+    background-color: black;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  #text {
+    color: white;
+    font-size: 10vw; /* velikost textu podle šířky obrazovky */
+    padding: 1em;    /* prostor kolem textu */
+    box-sizing: border-box;
+    text-align: center;
+    word-break: break-word;
+  }
+</style>
+</head>
+<body>
+<div id="text">Rozer 111</div>
+
+<script>
+function getRandomColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  return {r, g, b};
+}
+
+function rgbToString({r, g, b}) {
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function invertColor({r, g, b}) {
+  return {r: 255 - r, g: 255 - g, b: 255 - b};
+}
+
+const text = document.getElementById("text");
+
+setInterval(() => {
+  const color = getRandomColor();
+  const inverted = invertColor(color);
+  
+  text.style.color = rgbToString(color);
+  document.body.style.backgroundColor = rgbToString(inverted);
+}, 333);
+</script>
+</body>
+</html>

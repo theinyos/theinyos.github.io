@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheinyOS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Ubuntu", Arial, sans-serif;
+      background: #0a1f24; /* dark turquoise background */
+      color: #e0f7f7;
+    }
+
+    /* Header */
+    header {
+      background: #0d3c46;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header img {
+      height: 40px;
+    }
+    nav a {
+      color: #e0f7f7;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #1abc9c;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: #0f2a30;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #1abc9c;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #aef1f1;
+    }
+    .hero button {
+      padding: 15px 25px;
+      background: #1abc9c;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .hero button:hover {
+      background: #159a80;
+    }
+
+    /* Screenshots */
+    .screenshots {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .screenshots h2 {
+      color: #1abc9c;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .grid img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Search */
+    .search {
+      text-align: center;
+      margin: 50px 0;
+    }
+    .search input {
+      padding: 10px;
+      width: 250px;
+      border: 1px solid #1abc9c;
+      border-radius: 5px;
+      background: #0f2a30;
+      color: #e0f7f7;
+    }
+    .search button {
+      padding: 10px 15px;
+      border: none;
+      background: #1abc9c;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .search button:hover {
+      background: #159a80;
+    }
+    .search img {
+      margin-top: 20px;
+      max-width: 150px;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #0d3c46;
+      color: #aef1f1;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="graphics/icon.svg" alt="TheinyOS Logo">
+    <nav>
+      <a href="#">Home</a>
+      <a href="preorder.html">Preorder</a>
+      <a href="https://www.youtube.com/watch?v=GIllbrlpIr4">How to use Rufus</a>
+      <a href="https://rufus.ie/en/" target="_blank">Download Rufus</a>
+      <a href="credits.html">Credits</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>TheinyOS</h1>
+    <p>You can´t download Theiny, but you can preorder</p>
+    <button onclick="window.location.href='preorder.html'">Preorder Now (it´s free)</button>
+  </section>
+
+  <section class="screenshots">
+    <h2>Leaks and concepts</h2>
+    <div class="grid">
+      <img src="graphics/dwpp_c.png" alt="screenshot 1">
+      <img src="-" alt="nothing">
+      <img src="-" alt="nothing">
+    </div>
+  </section>
+
+  <section class="search">
+    <h2>Search TheinyOS</h2>
+    <input type="text" id="searchInput" placeholder="Type something...">
+    <button onclick="checkSearch()">Search</button>
+    <div id="result"></div>
+    <img id="poopImg" src="http://1.bp.blogspot.com/-nuZ1NkXodAg/TzvR2O1QxzI/AAAAAAAAA6g/4jiJcIoJ7OU/s1600/shit.jpg" alt="poop">
+  </section>
+
+  <footer>
+    <p>&copy; 2025 TheinyOS. Free, forever</p>
+  </footer>
+
+  <script>
+    function checkSearch() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const poopImg = document.getElementById("poopImg");
+      poopImg.style.display = "none";
+
+      if (input === "111") {
+        window.location.href = "rozer.html";
+      } else if (input === "windows") {
+        poopImg.style.display = "block";
+      } else {
+        alert("No results found for: " + input);
+      }
+    }
+  </script>
+</body>
+</html>
